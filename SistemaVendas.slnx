@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="SistemaVendas/SistemaVendas.csproj">
+    <Deploy />
+  </Project>
+</Solution>
