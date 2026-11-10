@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:m="clr-namespace:SistemaVendas.Models"
+             x:Class="SistemaVendas.Views.ProdutosPage"
+             Title="Produtos">
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Novo" Clicked="OnNovo"/>
+    </ContentPage.ToolbarItems>
+
+    <Grid RowDefinitions="Auto,*" Padding="12" RowSpacing="8">
+        <SearchBar x:Name="busca" Placeholder="Buscar por nome ou tipo" TextChanged="OnBusca"/>
+
+        <CollectionView Grid.Row="1" x:Name="lista" SelectionMode="Single"
+                        SelectionChanged="OnSelecionar">
+            <CollectionView.EmptyView>
+                <Label Text="Nenhum produto cadastrado." HorizontalOptions="Center" Margin="20"/>
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="m:Produto">
+                    <Border Padding="10" Margin="0,4" StrokeShape="RoundRectangle 8">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <VerticalStackLayout>
+                                <Label Text="{Binding NomeProduto}" FontAttributes="Bold"/>
+                                <Label Text="{Binding Tipo}" FontSize="12" TextColor="Gray"/>
+                            </VerticalStackLayout>
+                            <VerticalStackLayout Grid.Column="1" HorizontalOptions="End">
+                                <Label Text="{Binding Preco, StringFormat='R$ {0:N2}'}" HorizontalOptions="End"/>
+                                <Label Text="{Binding QtdEstoque, StringFormat='Estoque: {0}'}" FontSize="12" TextColor="Gray"/>
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

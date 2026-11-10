@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SistemaVendas.Views.MenuPage"
+             Title="Sistema de Vendas">
+    <Grid RowDefinitions="Auto,*" Padding="24">
+        <VerticalStackLayout Spacing="4">
+            <Label Text="Menu Principal" FontSize="26" FontAttributes="Bold"/>
+            <Label Text="Escolha uma opção" TextColor="Gray"/>
+        </VerticalStackLayout>
+
+        <VerticalStackLayout Grid.Row="1" Spacing="16" VerticalOptions="Center">
+            <Button Text="Cadastro de Clientes" HeightRequest="60" Clicked="OnClientes"/>
+            <Button Text="Cadastro de Produtos" HeightRequest="60" Clicked="OnProdutos"/>
+            <Button Text="Compra" HeightRequest="60" Clicked="OnCompras"/>
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>

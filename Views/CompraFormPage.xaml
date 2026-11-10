@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:m="clr-namespace:SistemaVendas.Models"
+             x:Class="SistemaVendas.Views.CompraFormPage"
+             Title="Compra">
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="8">
+
+            <!-- Cabeçalho da compra (tabela Compra) -->
+            <Label x:Name="lblTitulo" Text="Nova compra" FontAttributes="Bold" FontSize="18"/>
+
+            <Label Text="Cliente"/>
+            <Picker x:Name="pkCliente" Title="Selecione o cliente" ItemDisplayBinding="{Binding Nome}"/>
+
+            <Label Text="Data da compra"/>
+            <DatePicker x:Name="dpData" Format="dd/MM/yyyy"/>
+
+            <!-- Itens (tabela ItemCompra) -->
+            <Border Padding="12" Margin="0,12,0,0" StrokeShape="RoundRectangle 8">
+                <VerticalStackLayout Spacing="8">
+                    <Label x:Name="lblItem" Text="Adicionar item" FontAttributes="Bold"/>
+                    <Picker x:Name="pkProduto" Title="Selecione o produto" ItemDisplayBinding="{Binding Resumo}"/>
+                    <Entry x:Name="txtQtd" Keyboard="Numeric" Placeholder="Quantidade"/>
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                        <Button x:Name="btnItem" Text="Adicionar" Clicked="OnItem"/>
+                        <Button x:Name="btnCancelarItem" Grid.Column="1" Text="Cancelar" IsVisible="False" Clicked="OnCancelarItem"/>
+                    </Grid>
+                    <Button x:Name="btnRemoverItem" Text="Remover item" BackgroundColor="#B3261E"
+                            IsVisible="False" Clicked="OnRemoverItem"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <Label Text="Itens da compra (toque para editar)" FontAttributes="Bold" Margin="0,8,0,0"/>
+            <CollectionView x:Name="listaItens" SelectionMode="Single" SelectionChanged="OnSelecionarItem">
+                <CollectionView.EmptyView>
+                    <Label Text="Nenhum item adicionado." TextColor="Gray"/>
+                </CollectionView.EmptyView>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="m:ItemCompra">
+                        <Grid ColumnDefinitions="*,Auto" Padding="6">
+                            <Label Text="{Binding Produto.NomeProduto}"/>
+                            <Label Grid.Column="1">
+                                <Label.FormattedText>
+                                    <FormattedString>
+                                        <Span Text="{Binding Quantidade}"/>
+                                        <Span Text=" un  =  "/>
+                                        <Span Text="{Binding ValorParcial, StringFormat='R$ {0:N2}'}"/>
+                                    </FormattedString>
+                                </Label.FormattedText>
+                            </Label>
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Label x:Name="lblTotal" Text="Total: R$ 0,00" FontSize="20" FontAttributes="Bold"
+                   HorizontalOptions="End" Margin="0,8"/>
+
+            <Button x:Name="btnSalvar" Text="Registrar compra" Clicked="OnSalvar"/>
+            <Button x:Name="btnExcluir" Text="Excluir compra" BackgroundColor="#B3261E"
+                    IsVisible="False" Clicked="OnExcluir"/>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

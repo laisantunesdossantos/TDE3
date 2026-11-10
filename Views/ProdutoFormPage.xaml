@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SistemaVendas.Views.ProdutoFormPage"
+             Title="Produto">
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="8">
+            <Label x:Name="lblCodigo" Text="Novo produto" FontAttributes="Bold" FontSize="18"/>
+
+            <Label Text="Nome do produto"/>
+            <Entry x:Name="txtNome" MaxLength="50"/>
+
+            <Label Text="Tipo"/>
+            <Entry x:Name="txtTipo" MaxLength="50" Placeholder="Ex.: Bebida, Limpeza..."/>
+
+            <Label Text="Preço (R$)"/>
+            <Entry x:Name="txtPreco" Keyboard="Numeric" Placeholder="0,00"/>
+
+            <Label Text="Quantidade em estoque"/>
+            <Entry x:Name="txtEstoque" Keyboard="Numeric" Placeholder="0"/>
+
+            <Button Text="Salvar" Margin="0,16,0,0" Clicked="OnSalvar"/>
+            <Button x:Name="btnExcluir" Text="Excluir" BackgroundColor="#B3261E" IsVisible="False" Clicked="OnExcluir"/>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

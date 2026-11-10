@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SistemaVendas.Views.ClienteFormPage"
+             Title="Cliente">
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="8">
+            <Label x:Name="lblCodigo" Text="Novo cliente" FontAttributes="Bold" FontSize="18"/>
+
+            <Label Text="Nome"/>
+            <Entry x:Name="txtNome" MaxLength="50" Placeholder="Nome completo"/>
+
+            <Label Text="RG"/>
+            <Entry x:Name="txtRG" MaxLength="10" Keyboard="Numeric" Placeholder="Somente números"/>
+
+            <Label Text="Telefone"/>
+            <Entry x:Name="txtTelefone" MaxLength="14" Keyboard="Telephone" Placeholder="(54)99999-9999"/>
+
+            <Button Text="Salvar" Margin="0,16,0,0" Clicked="OnSalvar"/>
+            <Button x:Name="btnExcluir" Text="Excluir" BackgroundColor="#B3261E" IsVisible="False" Clicked="OnExcluir"/>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
